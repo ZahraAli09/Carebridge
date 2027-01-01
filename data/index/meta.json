@@ -1,0 +1,104 @@
+{
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embed_backend": "fastembed",
+  "files": [
+    {
+      "file": "icmr\\cardiologyall_icmr.pdf",
+      "collection": "icmr",
+      "pages": 17,
+      "chunks": 52,
+      "pages_without_text": 2
+    },
+    {
+      "file": "icmr\\India's-National-List-of-essential-Medicines.pdf",
+      "collection": "icmr",
+      "pages": 135,
+      "chunks": 139,
+      "pages_without_text": 0
+    },
+    {
+      "file": "icmr\\nephrology_all_icmr.pdf",
+      "collection": "icmr",
+      "pages": 16,
+      "chunks": 48,
+      "pages_without_text": 2
+    },
+    {
+      "file": "icmr\\paediatrics_all_icmr.pdf",
+      "collection": "icmr",
+      "pages": 17,
+      "chunks": 54,
+      "pages_without_text": 2
+    },
+    {
+      "file": "icmr\\pulmonology_all_icmr.pdf",
+      "collection": "icmr",
+      "pages": 14,
+      "chunks": 31,
+      "pages_without_text": 2
+    },
+    {
+      "file": "icmr\\stw_manual_v1.pdf",
+      "collection": "icmr",
+      "pages": 78,
+      "chunks": 320,
+      "pages_without_text": 12
+    },
+    {
+      "file": "medicines\\NLEM.pdf",
+      "collection": "medicines",
+      "pages": 123,
+      "chunks": 125,
+      "pages_without_text": 0
+    },
+    {
+      "file": "medicines\\Selection-and-use-of-medicines.pdf",
+      "collection": "medicines",
+      "pages": 766,
+      "chunks": 1637,
+      "pages_without_text": 6
+    },
+    {
+      "file": "medicines\\WHO-MHP-HPS-EML-2021.02-eng.pdf",
+      "collection": "medicines",
+      "pages": 66,
+      "chunks": 120,
+      "pages_without_text": 2
+    },
+    {
+      "file": "medicines\\WHO-MHP-HPS-EML-2021.03-eng.pdf",
+      "collection": "medicines",
+      "pages": 48,
+      "chunks": 87,
+      "pages_without_text": 2
+    },
+    {
+      "file": "medicines\\WHO-MHP-HPS-EML-2023.02-eng.pdf",
+      "collection": "medicines",
+      "pages": 71,
+      "chunks": 133,
+      "pages_without_text": 2
+    },
+    {
+      "file": "medicines\\WHO-MHP-HPS-EML-2023.03-eng.pdf",
+      "collection": "medicines",
+      "pages": 50,
+      "chunks": 91,
+      "pages_without_text": 2
+    },
+    {
+      "file": "medicines\\WHO-Model-list-of essential-medicines-for-children 10th list.pdf",
+      "collection": "medicines",
+      "pages": 52,
+      "chunks": 101,
+      "pages_without_text": 0
+    },
+    {
+      "file": "medicines\\WHo-Model-list-of-essesntial-medicines-24thlist.pdf",
+      "collection": "medicines",
+      "pages": 74,
+      "chunks": 145,
+      "pages_without_text": 0
+    }
+  ]
+}

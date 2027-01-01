@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Doctor console — CareBridge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/doctor.css">
+</head>
+<body class="doctor">
+  <header class="topbar wide">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8"/><path d="M16 9v14M9 16h14"/></svg>
+      <span>CareBridge</span>
+      <span class="brand-role">Doctor console</span>
+    </div>
+    <button class="btn-quiet" id="signOut" type="button" hidden>Sign out</button>
+  </header>
+
+  <!-- Sign in -->
+  <main id="login" class="login" hidden>
+    <h1>Doctor console</h1>
+    <p class="lede">Review each patient's assessment before it's sent to them. Approve it, change it, or ask the patient to visit in person.</p>
+    <form id="loginForm">
+      <label class="field">Password
+        <input type="password" id="password" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="btn-primary" type="submit" id="loginBtn">Sign in</button>
+    </form>
+    <p class="hint">Patients use the main page. This console is for the reviewing doctor only.</p>
+  </main>
+
+  <!-- Console -->
+  <div id="consoleApp" class="console" hidden>
+    <aside class="queue" aria-label="Cases">
+      <div class="queue-tabs" role="tablist">
+        <button type="button" role="tab" data-filter="waiting" aria-selected="true">Waiting <span class="count" data-count="waiting">0</span></button>
+        <button type="button" role="tab" data-filter="done">Sent</button>
+        <button type="button" role="tab" data-filter="emergency">Emergencies <span class="count" data-count="emergency">0</span></button>
+        <button type="button" role="tab" data-filter="all">All</button>
+      </div>
+      <p class="mode-note" id="modeNote" hidden></p>
+      <ul id="caseList" class="case-list"></ul>
+      <p class="queue-empty" id="queueEmpty" hidden></p>
+    </aside>
+
+    <section id="caseView" class="case-view" aria-live="polite">
+      <div class="case-empty">
+        <h2>No case selected</h2>
+        <p>Choose a case from the list. New cases appear automatically while this page is open.</p>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="previewDialog" class="preview-dialog" aria-labelledby="previewTitle">
+    <h2 id="previewTitle">This is what the patient will see</h2>
+    <div id="previewBody"></div>
+    <div class="dialog-actions">
+      <button class="btn-quiet" type="button" id="previewBack">Back to editing</button>
+      <button class="btn-primary" type="button" id="previewSend">Send to patient</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="/static/result.js"></script>
+  <script src="/static/doctor.js"></script>
+</body>
+</html>

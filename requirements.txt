@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn>=0.29
+pypdf>=4.0
+numpy>=1.26
+fastembed>=0.4            # PDF search model, no PyTorch (light enough for free hosting)
+python-dotenv>=1.0
+anthropic>=0.40
+openai>=1.50
+# optional, for tests: pytest reportlab
+supabase>=2.0

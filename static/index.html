@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareBridge — symptom check</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <p class="emergency-strip" id="emergencyStrip">Emergency? Call <a data-num="emergency">112</a> or <a data-num="ambulance">108</a> (ambulance)</p>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8"/><path d="M16 9v14M9 16h14"/></svg>
+      <span>CareBridge</span>
+    </div>
+    <button class="btn-quiet" id="newBtn" type="button" hidden>New consultation</button>
+  </header>
+
+  <main id="app">
+    <!-- 1. Welcome + consent -->
+    <section id="welcome" class="screen">
+      <h1>Describe your symptoms. Get guidance that's checked before you see it.</h1>
+      <p class="lede">Answer a few questions. An assessment is prepared from medical guidelines, then reviewed for safety before it reaches you. It takes about two minutes.</p>
+      <div class="notice" id="disclaimerBox"></div>
+      <label class="consent">
+        <input type="checkbox" id="consent">
+        <span>I understand this is a prototype, that answers are checked by a reviewer ( not a licensed doctor in this mvp) .</span>
+      </label>
+      <button class="btn-primary" id="startBtn" type="button" disabled>Start</button>
+      <p class="kb-warning" id="kbWarning" hidden>The medical guidelines aren't loaded yet, so answers won't cite them. Run <code>python ingest.py</code> and restart.</p>
+    </section>
+
+    <!-- 2. Intake form -->
+    <section id="formScreen" class="screen" hidden>
+      <h2>About you and your symptoms</h2>
+      <form id="intakeForm" novalidate>
+        <fieldset>
+          <legend>About you</legend>
+          <div class="row">
+            <label class="field narrow">Age
+              <input type="number" name="age" inputmode="numeric" min="0" max="120" required>
+            </label>
+            <div class="field">
+              <span class="field-label" id="sexLabel">Gender</span>
+              <div class="choices" role="radiogroup" aria-labelledby="sexLabel" data-name="sex">
+                <button type="button" data-value="female">Female</button>
+                <button type="button" data-value="male">Male</button>
+                <button type="button" data-value="other">Other</button>
+              </div>
+            </div>
+          </div>
+          <div class="field" id="pregnancyField" hidden>
+            <span class="field-label" id="pregLabel">Are you pregnant or breastfeeding?</span>
+            <div class="choices" role="radiogroup" aria-labelledby="pregLabel" data-name="pregnancy">
+              <button type="button" data-value="not pregnant">No</button>
+              <button type="button" data-value="pregnant">Pregnant</button>
+              <button type="button" data-value="breastfeeding">Breastfeeding</button>
+              <button type="button" data-value="not sure">Not sure</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>What's wrong</legend>
+          <label class="field">Main symptom or concern
+            <textarea name="complaint" rows="2" maxlength="500" placeholder="For example: fever and pain in my knees" required></textarea>
+          </label>
+          <div class="field">
+            <span class="field-label" id="durLabel">How long have you had it?</span>
+            <div class="choices" role="radiogroup" aria-labelledby="durLabel" data-name="duration">
+              <button type="button" data-value="today">Since today</button>
+              <button type="button" data-value="1-3d">1–3 days</button>
+              <button type="button" data-value="4-7d">4–7 days</button>
+              <button type="button" data-value="1-4w">1–4 weeks</button>
+              <button type="button" data-value=">1m">Over a month</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label" id="sevLabel">How bad is it?</span>
+            <div class="choices" role="radiogroup" aria-labelledby="sevLabel" data-name="severity">
+              <button type="button" data-value="mild">Mild</button>
+              <button type="button" data-value="moderate">Moderate</button>
+              <button type="button" data-value="severe">Severe</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your health background</legend>
+          <div class="field">
+            <span class="field-label" id="condLabel">Long-term conditions (choose any)</span>
+            <div class="choices multi" aria-labelledby="condLabel" data-name="conditions">
+              <button type="button" data-value="Diabetes">Diabetes</button>
+              <button type="button" data-value="High blood pressure">High blood pressure</button>
+              <button type="button" data-value="Asthma">Asthma</button>
+              <button type="button" data-value="Heart disease">Heart disease</button>
+              <button type="button" data-value="Kidney disease">Kidney disease</button>
+              <button type="button" data-value="Liver disease">Liver disease</button>
+              <button type="button" data-value="Thyroid problem">Thyroid problem</button>
+            </div>
+            <input type="text" name="conditions_other" maxlength="200" placeholder="Anything else? (optional)">
+          </div>
+          <label class="field">Medicines you take now
+            <input type="text" name="medications" maxlength="300" placeholder="Names, separated by commas">
+          </label>
+          <label class="inline-check"><input type="checkbox" data-none="medications"> I don't take any medicines</label>
+          <label class="field">Allergies (especially to medicines)
+            <input type="text" name="allergies" maxlength="300" placeholder="For example: penicillin">
+          </label>
+          <label class="inline-check"><input type="checkbox" data-none="allergies"> I have no known allergies</label>
+        </fieldset>
+
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="btn-primary" type="submit" id="formSubmit">Continue</button>
+      </form>
+    </section>
+
+    <!-- 3. Conversation + result -->
+    <section id="chatScreen" class="screen" hidden>
+      <div id="thread" class="thread" aria-live="polite"></div>
+      <div id="progress" class="progress" hidden>
+        <ol id="stageList"></ol>
+        <span class="elapsed" id="elapsed"></span>
+      </div>
+      <form id="composer" class="composer" hidden>
+        <label for="msgInput" class="sr-only">Your answer</label>
+        <textarea id="msgInput" rows="1" maxlength="2000" placeholder="Type your answer"></textarea>
+        <button class="btn-primary" type="submit" id="sendBtn">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footnote" id="footnote"></footer>
+
+
+  <script src="/static/result.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

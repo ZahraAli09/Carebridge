@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CareBridge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    .start, .topbar { max-width: 880px; }
+    .start h1 { max-width: 22ch; }
+    .choose { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 28px 0 24px; }
+    .choice {
+      display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink);
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-lg); padding: 24px;
+    }
+    .choice:hover { border-color: var(--ink-soft); }
+    .choice.patient { border-top: 6px solid var(--t-routine); }
+    .choice.doctor { border-top: 6px solid var(--action); }
+    .choice h2 { margin: 0; font-size: 24px; }
+    .choice p { margin: 0; color: var(--ink-soft); flex: 1; }
+    .choice .go { align-self: flex-start; margin-top: 6px; color: #fff; padding: 12px 22px; border-radius: var(--radius-sm); font-weight: 700; }
+    .choice.patient .go { background: var(--t-routine); }
+    .choice.doctor .go { background: var(--action); }
+    .note { color: var(--ink-soft); font-size: 15px; max-width: 70ch; }
+    @media (max-width: 680px) { .choose { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8"/><path d="M16 9v14M9 16h14"/></svg>
+      <span>CareBridge</span>
+    </div>
+  </header>
+  <main class="start">
+    <h1>Health guidance that a doctor checks before you see it</h1>
+    <p class="lede">An AI prepares each assessment from medical guidelines and runs a safety check. A doctor then approves, changes or rejects it, and only then is it sent to the patient.</p>
+
+    <div class="choose">
+      <a class="choice patient" href="/patient">
+        <h2>I'm a patient</h2>
+        <p>Answer a few questions about your symptoms. You'll get your assessment once the doctor has reviewed it.</p>
+        <span class="go">Start as patient</span>
+      </a>
+      <a class="choice doctor" href="/doctor">
+        <h2>I'm the doctor</h2>
+        <p>Review waiting cases with the AI's safety check, edit advice, medicines and doses, and send the answer. Password needed.</p>
+        <span class="go">Open doctor console</span>
+      </a>
+    </div>
+
+    <p class="note"> </p>
+  </main>
+  <footer class="footnote">CareBridge is for common, minor health problems. This is a prototype being tested before launch; please use made-up details.</footer>
+</body>
+</html>
